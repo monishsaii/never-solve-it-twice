@@ -1,0 +1,105 @@
+{
+  "meko_run": "meko-a8476c.jsonl",
+  "meko": {
+    "first-time": {
+      "tickets": 12,
+      "avg_tokens": 6356.0,
+      "total_tokens": 76274,
+      "avg_llm_calls": 7.17,
+      "avg_tool_steps": 3.08,
+      "avg_seconds": 36.88,
+      "avg_llm_seconds": 15.47,
+      "agent_correct": 0.583,
+      "solved_without_human": 0.583,
+      "human_escalations": 5,
+      "reused": 0,
+      "avg_runbook_hits": 2.58
+    },
+    "repeat": {
+      "tickets": 28,
+      "avg_tokens": 3482.0,
+      "total_tokens": 97507,
+      "avg_llm_calls": 4.39,
+      "avg_tool_steps": 2.14,
+      "avg_seconds": 22.42,
+      "avg_llm_seconds": 8.51,
+      "agent_correct": 0.964,
+      "solved_without_human": 0.964,
+      "human_escalations": 1,
+      "reused": 25,
+      "avg_runbook_hits": 3.0
+    },
+    "all": {
+      "tickets": 40,
+      "avg_tokens": 4345.0,
+      "total_tokens": 173781,
+      "avg_llm_calls": 5.22,
+      "avg_tool_steps": 2.42,
+      "avg_seconds": 26.76,
+      "avg_llm_seconds": 10.6,
+      "agent_correct": 0.85,
+      "solved_without_human": 0.85,
+      "human_escalations": 6,
+      "reused": 25,
+      "avg_runbook_hits": 2.88
+    }
+  },
+  "cross_agent_reuse": 10,
+  "reuse_of_human_fix": 8,
+  "reuse_precision": {
+    "correct": 25,
+    "reused": 25,
+    "measured_by": "reuse_rc_match"
+  },
+  "guard_blocked": 0,
+  "meko_repeat_correct_sources": {
+    "own_investigation": 2,
+    "reused_agent_fix": 17,
+    "reused_human_fix": 8
+  },
+  "baseline_run": "baseline-e623cd.jsonl",
+  "baseline": {
+    "first-time": {
+      "tickets": 12,
+      "avg_tokens": 5675.0,
+      "total_tokens": 68097,
+      "avg_llm_calls": 6.92,
+      "avg_tool_steps": 2.92,
+      "avg_seconds": 13.39,
+      "avg_llm_seconds": 10.42,
+      "agent_correct": 0.583,
+      "solved_without_human": 0.583,
+      "human_escalations": 5,
+      "reused": 0,
+      "avg_runbook_hits": 2.58
+    },
+    "repeat": {
+      "tickets": 28,
+      "avg_tokens": 5856.0,
+      "total_tokens": 163957,
+      "avg_llm_calls": 6.86,
+      "avg_tool_steps": 2.86,
+      "avg_seconds": 13.04,
+      "avg_llm_seconds": 10.2,
+      "agent_correct": 0.607,
+      "solved_without_human": 0.607,
+      "human_escalations": 11,
+      "reused": 0,
+      "avg_runbook_hits": 3.0
+    },
+    "all": {
+      "tickets": 40,
+      "avg_tokens": 5801.0,
+      "total_tokens": 232054,
+      "avg_llm_calls": 6.88,
+      "avg_tool_steps": 2.88,
+      "avg_seconds": 13.14,
+      "avg_llm_seconds": 10.27,
+      "agent_correct": 0.6,
+      "solved_without_human": 0.6,
+      "human_escalations": 16,
+      "reused": 0,
+      "avg_runbook_hits": 2.88
+    }
+  }
+}

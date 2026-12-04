@@ -1,0 +1,696 @@
+{
+  "service_status": {
+    "us-east": {
+      "status": "operational"
+    },
+    "ap-south": {
+      "status": "operational"
+    },
+    "eu-west": {
+      "status": "degraded",
+      "incident": "INC-2291",
+      "summary": "Elevated label-creation latency in eu-west; mitigation in progress."
+    }
+  },
+  "accounts": {
+    "ACC-1001": {
+      "account_id": "ACC-1001",
+      "company": "Bloom & Twig",
+      "plan": "growth",
+      "region": "ap-south",
+      "config": {
+        "sso": {
+          "enabled": true,
+          "provider": "okta-like"
+        }
+      },
+      "logs": [
+        "label create ok: carrier=fedex",
+        "sso login failed: saml_error (code=SAML-17)",
+        "webhook delivered: 200 shipment.updated"
+      ]
+    },
+    "ACC-1002": {
+      "account_id": "ACC-1002",
+      "company": "Northwind Coffee",
+      "plan": "pro",
+      "region": "us-east",
+      "config": {
+        "warehouse": {
+          "timezone": "UTC",
+          "location": "Sydney, AU"
+        }
+      },
+      "logs": [
+        "webhook delivered: 200 shipment.updated",
+        "api request ok: GET /v2/shipments",
+        "pickup scheduled: 2026-12-02T23:30:00Z (warehouse timezone=UTC, cutoff=17:00 local)"
+      ]
+    },
+    "ACC-1003": {
+      "account_id": "ACC-1003",
+      "company": "Pixel Socks",
+      "plan": "growth",
+      "region": "ap-south",
+      "config": {
+        "labels": {
+          "default_dimensions": null,
+          "carrier": "ups"
+        }
+      },
+      "logs": [
+        "label create ok: carrier=fedex",
+        "api request ok: GET /v2/shipments",
+        "label create failed: 422 parcel_dimensions_required (carrier=ups, default_dimensions=null)"
+      ]
+    },
+    "ACC-1004": {
+      "account_id": "ACC-1004",
+      "company": "Kettle Supply",
+      "plan": "pro",
+      "region": "ap-south",
+      "config": {
+        "imports": {
+          "last_file": "orders_export.csv",
+          "encoding": "utf-8"
+        }
+      },
+      "logs": [
+        "tracking poll ok: carrier=ups",
+        "bulk import rejected: unknown column 'order_id' (row 1)",
+        "label create ok: carrier=fedex"
+      ]
+    },
+    "ACC-1005": {
+      "account_id": "ACC-1005",
+      "company": "Aurora Candles",
+      "plan": "pro",
+      "region": "eu-west",
+      "config": {},
+      "logs": [
+        "webhook delivered: 200 shipment.updated",
+        "label create slow: upstream timeout (region=eu-west, p95=14s)",
+        "label create ok: carrier=fedex"
+      ]
+    },
+    "ACC-1006": {
+      "account_id": "ACC-1006",
+      "company": "Fjord Outdoor",
+      "plan": "growth",
+      "region": "us-east",
+      "config": {
+        "address_validation": {
+          "mode": "strict"
+        }
+      },
+      "logs": [
+        "webhook delivered: 200 shipment.updated",
+        "api request ok: GET /v2/shipments",
+        "order held: address_unverified (validation_mode=strict, country=DE)"
+      ]
+    },
+    "ACC-1007": {
+      "account_id": "ACC-1007",
+      "company": "Mango Leaf Tea",
+      "plan": "pro",
+      "region": "ap-south",
+      "config": {
+        "address_validation": {
+          "mode": "strict"
+        }
+      },
+      "logs": [
+        "tracking poll ok: carrier=ups",
+        "order held: address_unverified (validation_mode=strict, country=DE)",
+        "label create ok: carrier=fedex"
+      ]
+    },
+    "ACC-1008": {
+      "account_id": "ACC-1008",
+      "company": "Brightline Books",
+      "plan": "growth",
+      "region": "us-east",
+      "config": {
+        "imports": {
+          "last_file": "orders_export.csv",
+          "encoding": "utf-8"
+        }
+      },
+      "logs": [
+        "tracking poll ok: carrier=ups",
+        "bulk import rejected: unknown column 'order_id' (row 1)",
+        "webhook delivered: 200 shipment.updated"
+      ]
+    },
+    "ACC-1009": {
+      "account_id": "ACC-1009",
+      "company": "Copper Hen",
+      "plan": "pro",
+      "region": "us-east",
+      "config": {
+        "billing": {
+          "currency": "USD",
+          "country": "GB"
+        }
+      },
+      "logs": [
+        "webhook delivered: 200 shipment.updated",
+        "tracking poll ok: carrier=ups"
+      ]
+    },
+    "ACC-1010": {
+      "account_id": "ACC-1010",
+      "company": "Velvet Moss",
+      "plan": "starter",
+      "region": "ap-south",
+      "config": {
+        "rate_limit_rpm": 60
+      },
+      "logs": [
+        "webhook delivered: 200 shipment.updated",
+        "label create ok: carrier=fedex",
+        "api request throttled: 429 rate_limited (plan=starter, limit=60 rpm, observed=340 rpm)"
+      ]
+    },
+    "ACC-1011": {
+      "account_id": "ACC-1011",
+      "company": "Tidewater Goods",
+      "plan": "growth",
+      "region": "eu-west",
+      "config": {},
+      "logs": [
+        "api request ok: GET /v2/shipments",
+        "label create slow: upstream timeout (region=eu-west, p95=14s)",
+        "label create ok: carrier=fedex"
+      ]
+    },
+    "ACC-1012": {
+      "account_id": "ACC-1012",
+      "company": "Orbit Toys",
+      "plan": "pro",
+      "region": "ap-south",
+      "config": {
+        "labels": {
+          "default_dimensions": null,
+          "carrier": "ups"
+        }
+      },
+      "logs": [
+        "webhook delivered: 200 shipment.updated",
+        "api request ok: GET /v2/shipments",
+        "label create failed: 422 parcel_dimensions_required (carrier=ups, default_dimensions=null)"
+      ]
+    },
+    "ACC-1013": {
+      "account_id": "ACC-1013",
+      "company": "Saffron Spice Co",
+      "plan": "pro",
+      "region": "us-east",
+      "config": {
+        "billing": {
+          "currency": "USD",
+          "country": "GB"
+        }
+      },
+      "logs": [
+        "tracking poll ok: carrier=ups",
+        "label create ok: carrier=fedex"
+      ]
+    },
+    "ACC-1014": {
+      "account_id": "ACC-1014",
+      "company": "Little Atlas",
+      "plan": "growth",
+      "region": "ap-south",
+      "config": {
+        "api_key": {
+          "status": "expired",
+          "expires_at": "2026-11-30"
+        }
+      },
+      "logs": [
+        "label create ok: carrier=fedex",
+        "api request ok: GET /v2/shipments",
+        "api request rejected: 401 api_key_expired (key pk_live_****, expired 2026-11-30)"
+      ]
+    },
+    "ACC-1015": {
+      "account_id": "ACC-1015",
+      "company": "Granite Gear",
+      "plan": "pro",
+      "region": "ap-south",
+      "config": {
+        "carriers": {
+          "dhl": {
+            "status": "auth_failed"
+          },
+          "ups": {
+            "status": "ok"
+          }
+        }
+      },
+      "logs": [
+        "label create ok: carrier=fedex",
+        "tracking poll failed: carrier=dhl auth_failed (credentials expired)",
+        "tracking poll ok: carrier=ups"
+      ]
+    },
+    "ACC-1016": {
+      "account_id": "ACC-1016",
+      "company": "Willow Ceramics",
+      "plan": "growth",
+      "region": "ap-south",
+      "config": {
+        "webhooks": {
+          "secret_version": "v2",
+          "secret_rotated_at": "2026-11-28T09:12:00Z"
+        }
+      },
+      "logs": [
+        "label create ok: carrier=fedex",
+        "webhook delivered: 200 shipment.updated",
+        "webhook delivery failed: 401 signature mismatch (secret version v2, endpoint verified with v1)"
+      ]
+    },
+    "ACC-1017": {
+      "account_id": "ACC-1017",
+      "company": "Lumen Lighting",
+      "plan": "pro",
+      "region": "us-east",
+      "config": {
+        "integrations": {
+          "shopify": {
+            "scopes": [
+              "read_orders",
+              "write_orders"
+            ]
+          }
+        }
+      },
+      "logs": [
+        "webhook delivered: 200 shipment.updated",
+        "shopify sync failed: 403 missing_scope (required=read_fulfillments)",
+        "label create ok: carrier=fedex"
+      ]
+    },
+    "ACC-1018": {
+      "account_id": "ACC-1018",
+      "company": "Paper Crane",
+      "plan": "pro",
+      "region": "us-east",
+      "config": {
+        "api_key": {
+          "status": "expired",
+          "expires_at": "2026-11-30"
+        }
+      },
+      "logs": [
+        "label create ok: carrier=fedex",
+        "webhook delivered: 200 shipment.updated",
+        "api request rejected: 401 api_key_expired (key pk_live_****, expired 2026-11-30)"
+      ]
+    },
+    "ACC-1019": {
+      "account_id": "ACC-1019",
+      "company": "Harbor Hats",
+      "plan": "growth",
+      "region": "us-east",
+      "config": {
+        "warehouse": {
+          "timezone": "UTC",
+          "location": "Sydney, AU"
+        }
+      },
+      "logs": [
+        "label create ok: carrier=fedex",
+        "pickup scheduled: 2026-12-02T23:30:00Z (warehouse timezone=UTC, cutoff=17:00 local)",
+        "webhook delivered: 200 shipment.updated"
+      ]
+    },
+    "ACC-1020": {
+      "account_id": "ACC-1020",
+      "company": "Quill & Ink",
+      "plan": "growth",
+      "region": "eu-west",
+      "config": {},
+      "logs": [
+        "tracking poll ok: carrier=ups",
+        "webhook delivered: 200 shipment.updated",
+        "label create slow: upstream timeout (region=eu-west, p95=14s)"
+      ]
+    },
+    "ACC-1021": {
+      "account_id": "ACC-1021",
+      "company": "Ember Knives",
+      "plan": "starter",
+      "region": "us-east",
+      "config": {
+        "rate_limit_rpm": 60
+      },
+      "logs": [
+        "label create ok: carrier=fedex",
+        "api request throttled: 429 rate_limited (plan=starter, limit=60 rpm, observed=340 rpm)",
+        "api request ok: GET /v2/shipments"
+      ]
+    },
+    "ACC-1022": {
+      "account_id": "ACC-1022",
+      "company": "Sprout Kids",
+      "plan": "growth",
+      "region": "ap-south",
+      "config": {
+        "webhooks": {
+          "secret_version": "v2",
+          "secret_rotated_at": "2026-11-28T09:12:00Z"
+        }
+      },
+      "logs": [
+        "webhook delivery failed: 401 signature mismatch (secret version v2, endpoint verified with v1)",
+        "tracking poll ok: carrier=ups",
+        "webhook delivered: 200 shipment.updated"
+      ]
+    },
+    "ACC-1023": {
+      "account_id": "ACC-1023",
+      "company": "Cedar Soap",
+      "plan": "pro",
+      "region": "us-east",
+      "config": {
+        "integrations": {
+          "shopify": {
+            "scopes": [
+              "read_orders",
+              "write_orders"
+            ]
+          }
+        }
+      },
+      "logs": [
+        "tracking poll ok: carrier=ups",
+        "label create ok: carrier=fedex",
+        "shopify sync failed: 403 missing_scope (required=read_fulfillments)"
+      ]
+    },
+    "ACC-1024": {
+      "account_id": "ACC-1024",
+      "company": "Nimbus Audio",
+      "plan": "growth",
+      "region": "ap-south",
+      "config": {
+        "labels": {
+          "default_dimensions": null,
+          "carrier": "ups"
+        }
+      },
+      "logs": [
+        "api request ok: GET /v2/shipments",
+        "label create ok: carrier=fedex",
+        "label create failed: 422 parcel_dimensions_required (carrier=ups, default_dimensions=null)"
+      ]
+    },
+    "ACC-1025": {
+      "account_id": "ACC-1025",
+      "company": "Basil Bakery",
+      "plan": "pro",
+      "region": "us-east",
+      "config": {
+        "carriers": {
+          "dhl": {
+            "status": "auth_failed"
+          },
+          "ups": {
+            "status": "ok"
+          }
+        }
+      },
+      "logs": [
+        "webhook delivered: 200 shipment.updated",
+        "tracking poll ok: carrier=ups",
+        "tracking poll failed: carrier=dhl auth_failed (credentials expired)"
+      ]
+    },
+    "ACC-1026": {
+      "account_id": "ACC-1026",
+      "company": "Ridge Bikes",
+      "plan": "starter",
+      "region": "us-east",
+      "config": {
+        "rate_limit_rpm": 60
+      },
+      "logs": [
+        "tracking poll ok: carrier=ups",
+        "api request throttled: 429 rate_limited (plan=starter, limit=60 rpm, observed=340 rpm)",
+        "label create ok: carrier=fedex"
+      ]
+    },
+    "ACC-1027": {
+      "account_id": "ACC-1027",
+      "company": "Cobalt Prints",
+      "plan": "growth",
+      "region": "us-east",
+      "config": {
+        "carriers": {
+          "dhl": {
+            "status": "auth_failed"
+          },
+          "ups": {
+            "status": "ok"
+          }
+        }
+      },
+      "logs": [
+        "tracking poll failed: carrier=dhl auth_failed (credentials expired)",
+        "tracking poll ok: carrier=ups",
+        "label create ok: carrier=fedex"
+      ]
+    },
+    "ACC-1028": {
+      "account_id": "ACC-1028",
+      "company": "Juniper Jewelry",
+      "plan": "growth",
+      "region": "ap-south",
+      "config": {
+        "integrations": {
+          "shopify": {
+            "scopes": [
+              "read_orders",
+              "write_orders"
+            ]
+          }
+        }
+      },
+      "logs": [
+        "shopify sync failed: 403 missing_scope (required=read_fulfillments)",
+        "label create ok: carrier=fedex",
+        "tracking poll ok: carrier=ups"
+      ]
+    },
+    "ACC-1029": {
+      "account_id": "ACC-1029",
+      "company": "Maple Pantry",
+      "plan": "growth",
+      "region": "ap-south",
+      "config": {
+        "sso": {
+          "enabled": true,
+          "provider": "okta-like"
+        }
+      },
+      "logs": [
+        "api request ok: GET /v2/shipments",
+        "label create ok: carrier=fedex",
+        "sso login failed: saml_error (code=SAML-17)"
+      ]
+    },
+    "ACC-1030": {
+      "account_id": "ACC-1030",
+      "company": "Starling Shoes",
+      "plan": "growth",
+      "region": "us-east",
+      "config": {
+        "imports": {
+          "last_file": "orders_export.csv",
+          "encoding": "utf-8"
+        }
+      },
+      "logs": [
+        "bulk import rejected: unknown column 'order_id' (row 1)",
+        "api request ok: GET /v2/shipments",
+        "tracking poll ok: carrier=ups"
+      ]
+    },
+    "ACC-1031": {
+      "account_id": "ACC-1031",
+      "company": "Atlas Maps",
+      "plan": "pro",
+      "region": "ap-south",
+      "config": {
+        "carriers": {
+          "dhl": {
+            "status": "auth_failed"
+          },
+          "ups": {
+            "status": "ok"
+          }
+        }
+      },
+      "logs": [
+        "api request ok: GET /v2/shipments",
+        "tracking poll failed: carrier=dhl auth_failed (credentials expired)",
+        "tracking poll ok: carrier=ups"
+      ]
+    },
+    "ACC-1032": {
+      "account_id": "ACC-1032",
+      "company": "Dune Surf",
+      "plan": "growth",
+      "region": "us-east",
+      "config": {
+        "address_validation": {
+          "mode": "strict"
+        }
+      },
+      "logs": [
+        "label create ok: carrier=fedex",
+        "webhook delivered: 200 shipment.updated",
+        "order held: address_unverified (validation_mode=strict, country=DE)"
+      ]
+    },
+    "ACC-1033": {
+      "account_id": "ACC-1033",
+      "company": "Fable Games",
+      "plan": "growth",
+      "region": "us-east",
+      "config": {
+        "webhooks": {
+          "secret_version": "v2",
+          "secret_rotated_at": "2026-11-28T09:12:00Z"
+        }
+      },
+      "logs": [
+        "webhook delivery failed: 401 signature mismatch (secret version v2, endpoint verified with v1)",
+        "webhook delivered: 200 shipment.updated",
+        "label create ok: carrier=fedex"
+      ]
+    },
+    "ACC-1034": {
+      "account_id": "ACC-1034",
+      "company": "Hazel Home",
+      "plan": "growth",
+      "region": "ap-south",
+      "config": {
+        "sso": {
+          "enabled": true,
+          "provider": "okta-like"
+        }
+      },
+      "logs": [
+        "api request ok: GET /v2/shipments",
+        "sso login failed: saml_error (code=SAML-17)",
+        "label create ok: carrier=fedex"
+      ]
+    },
+    "ACC-1035": {
+      "account_id": "ACC-1035",
+      "company": "Indigo Denim",
+      "plan": "growth",
+      "region": "us-east",
+      "config": {
+        "warehouse": {
+          "timezone": "UTC",
+          "location": "Sydney, AU"
+        }
+      },
+      "logs": [
+        "tracking poll ok: carrier=ups",
+        "pickup scheduled: 2026-12-02T23:30:00Z (warehouse timezone=UTC, cutoff=17:00 local)",
+        "label create ok: carrier=fedex"
+      ]
+    },
+    "ACC-1036": {
+      "account_id": "ACC-1036",
+      "company": "Kiln Studio",
+      "plan": "growth",
+      "region": "ap-south",
+      "config": {
+        "labels": {
+          "default_dimensions": null,
+          "carrier": "ups"
+        }
+      },
+      "logs": [
+        "label create failed: 422 parcel_dimensions_required (carrier=ups, default_dimensions=null)",
+        "label create ok: carrier=fedex",
+        "api request ok: GET /v2/shipments"
+      ]
+    },
+    "ACC-1037": {
+      "account_id": "ACC-1037",
+      "company": "Lark Pet Supply",
+      "plan": "growth",
+      "region": "us-east",
+      "config": {
+        "api_key": {
+          "status": "expired",
+          "expires_at": "2026-11-30"
+        }
+      },
+      "logs": [
+        "api request ok: GET /v2/shipments",
+        "api request rejected: 401 api_key_expired (key pk_live_****, expired 2026-11-30)",
+        "label create ok: carrier=fedex"
+      ]
+    },
+    "ACC-1038": {
+      "account_id": "ACC-1038",
+      "company": "Meadow Honey",
+      "plan": "pro",
+      "region": "ap-south",
+      "config": {
+        "api_key": {
+          "status": "expired",
+          "expires_at": "2026-11-30"
+        }
+      },
+      "logs": [
+        "label create ok: carrier=fedex",
+        "api request rejected: 401 api_key_expired (key pk_live_****, expired 2026-11-30)",
+        "tracking poll ok: carrier=ups"
+      ]
+    },
+    "ACC-1039": {
+      "account_id": "ACC-1039",
+      "company": "Nova Fitness",
+      "plan": "pro",
+      "region": "us-east",
+      "config": {
+        "webhooks": {
+          "secret_version": "v2",
+          "secret_rotated_at": "2026-11-28T09:12:00Z"
+        }
+      },
+      "logs": [
+        "webhook delivery failed: 401 signature mismatch (secret version v2, endpoint verified with v1)",
+        "api request ok: GET /v2/shipments",
+        "label create ok: carrier=fedex"
+      ]
+    },
+    "ACC-1040": {
+      "account_id": "ACC-1040",
+      "company": "Opal Skincare",
+      "plan": "growth",
+      "region": "us-east",
+      "config": {
+        "webhooks": {
+          "secret_version": "v2",
+          "secret_rotated_at": "2026-11-28T09:12:00Z"
+        }
+      },
+      "logs": [
+        "label create ok: carrier=fedex",
+        "webhook delivery failed: 401 signature mismatch (secret version v2, endpoint verified with v1)",
+        "webhook delivered: 200 shipment.updated"
+      ]
+    }
+  }
+}

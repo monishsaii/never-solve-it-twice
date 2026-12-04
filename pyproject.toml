@@ -1,0 +1,33 @@
+[project]
+name = "never-solve-it-twice"
+version = "0.2.0"
+description = "Multi-agent support desk with shared Meko memory — ContextCon Track 02"
+requires-python = ">=3.11"
+# Pinned to the versions the reported results were produced with (see requirements.txt).
+dependencies = [
+    "ollama==0.6.4",
+    "mcp==2.3.0",
+    "httpx==0.29.0",
+    "anyio==4.16.0",
+    "pydantic==2.14.4",
+    "python-dotenv==1.2.4",
+    "rich==15.0.0",
+    "typer==0.29.3",
+    "pandas==3.1.2",
+    "streamlit==1.68.0",
+    "plotly==7.2.0",
+    "tabulate==0.10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

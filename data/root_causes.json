@@ -1,0 +1,190 @@
+{
+  "RC01": {
+    "title": "Webhook signing secret rotated, merchant endpoint still uses old secret",
+    "human_only": false,
+    "log": "webhook delivery failed: 401 signature mismatch (secret version v2, endpoint verified with v1)",
+    "config": {
+      "webhooks": {
+        "secret_version": "v2",
+        "secret_rotated_at": "2026-11-28T09:12:00Z"
+      }
+    },
+    "fix": "Copy the new signing secret from Settings > Webhooks into the merchant endpoint, then use 'Resend failed events'.",
+    "keywords": [
+      "secret"
+    ]
+  },
+  "RC02": {
+    "title": "API key expired",
+    "human_only": false,
+    "log": "api request rejected: 401 api_key_expired (key pk_live_****, expired 2026-11-30)",
+    "config": {
+      "api_key": {
+        "status": "expired",
+        "expires_at": "2026-11-30"
+      }
+    },
+    "fix": "Generate a new API key in Settings > API Keys and replace the expired key in the merchant integration.",
+    "keywords": [
+      "api key",
+      "expired"
+    ]
+  },
+  "RC03": {
+    "title": "Default parcel dimensions missing for UPS labels",
+    "human_only": false,
+    "log": "label create failed: 422 parcel_dimensions_required (carrier=ups, default_dimensions=null)",
+    "config": {
+      "labels": {
+        "default_dimensions": null,
+        "carrier": "ups"
+      }
+    },
+    "fix": "Set default parcel dimensions in Settings > Shipping > Parcel defaults (or pass dimensions per order).",
+    "keywords": [
+      "dimension"
+    ]
+  },
+  "RC04": {
+    "title": "Starter-plan rate limit exceeded by bursty order sync",
+    "human_only": false,
+    "log": "api request throttled: 429 rate_limited (plan=starter, limit=60 rpm, observed=340 rpm)",
+    "config": {
+      "plan": "starter",
+      "rate_limit_rpm": 60
+    },
+    "fix": "Switch the sync to the /v2/labels/batch endpoint with exponential backoff, or upgrade to the Growth plan (600 rpm).",
+    "keywords": [
+      "batch",
+      "rate limit"
+    ]
+  },
+  "RC05": {
+    "title": "DHL carrier credentials expired, tracking not refreshing",
+    "human_only": false,
+    "log": "tracking poll failed: carrier=dhl auth_failed (credentials expired)",
+    "config": {
+      "carriers": {
+        "dhl": {
+          "status": "auth_failed"
+        },
+        "ups": {
+          "status": "ok"
+        }
+      }
+    },
+    "fix": "Reconnect the DHL carrier account in Settings > Carriers; tracking backfills within 1 hour.",
+    "keywords": [
+      "reconnect",
+      "dhl"
+    ]
+  },
+  "RC06": {
+    "title": "Warehouse timezone left as UTC, pickups booked for wrong day",
+    "human_only": false,
+    "log": "pickup scheduled: 2026-12-02T23:30:00Z (warehouse timezone=UTC, cutoff=17:00 local)",
+    "config": {
+      "warehouse": {
+        "timezone": "UTC",
+        "location": "Sydney, AU"
+      }
+    },
+    "fix": "Set the warehouse timezone in Settings > Locations to the warehouse's local timezone and rebook affected pickups.",
+    "keywords": [
+      "timezone"
+    ]
+  },
+  "RC07": {
+    "title": "Strict address validation holds international orders",
+    "human_only": false,
+    "log": "order held: address_unverified (validation_mode=strict, country=DE)",
+    "config": {
+      "address_validation": {
+        "mode": "strict"
+      }
+    },
+    "fix": "Change address validation from 'strict' to 'suggest' in Settings > Addresses and release held orders.",
+    "keywords": [
+      "suggest",
+      "validation"
+    ]
+  },
+  "RC08": {
+    "title": "SSO fails due to identity-provider clock skew",
+    "human_only": true,
+    "log": "sso login failed: saml_error (code=SAML-17)",
+    "config": {
+      "sso": {
+        "enabled": true,
+        "provider": "okta-like"
+      }
+    },
+    "fix": "SAML-17 means the IdP clock is ahead of Parcelly: set 'Allowed clock skew' to 120s in Settings > Security > SSO and ask the customer to sync their IdP NTP.",
+    "keywords": [
+      "clock skew"
+    ]
+  },
+  "RC09": {
+    "title": "Bulk CSV import fails because Excel adds a UTF-8 BOM",
+    "human_only": true,
+    "log": "bulk import rejected: unknown column 'order_id' (row 1)",
+    "config": {
+      "imports": {
+        "last_file": "orders_export.csv",
+        "encoding": "utf-8"
+      }
+    },
+    "fix": "The file has a UTF-8 BOM from Excel: re-save as 'CSV UTF-8 (no BOM)' or tick 'Strip BOM' in the import dialog.",
+    "keywords": [
+      "bom"
+    ]
+  },
+  "RC10": {
+    "title": "EU region degraded (incident INC-2291)",
+    "human_only": false,
+    "log": "label create slow: upstream timeout (region=eu-west, p95=14s)",
+    "config": {
+      "region": "eu-west"
+    },
+    "fix": "Known incident INC-2291 in eu-west: share the status page, no account change needed; labels queue and complete automatically.",
+    "keywords": [
+      "inc-2291"
+    ]
+  },
+  "RC11": {
+    "title": "Shopify app missing read_fulfillments scope after update",
+    "human_only": false,
+    "log": "shopify sync failed: 403 missing_scope (required=read_fulfillments)",
+    "config": {
+      "integrations": {
+        "shopify": {
+          "scopes": [
+            "read_orders",
+            "write_orders"
+          ]
+        }
+      }
+    },
+    "fix": "Reauthorize the Parcelly Shopify app so it is granted the new read_fulfillments scope, then trigger 'Resync orders'.",
+    "keywords": [
+      "reauthorize",
+      "scope"
+    ]
+  },
+  "RC12": {
+    "title": "Billing currency locked after first invoice",
+    "human_only": true,
+    "log": "",
+    "config": {
+      "billing": {
+        "currency": "USD",
+        "country": "GB"
+      }
+    },
+    "fix": "Billing currency is locked after the first invoice; open a billing-migration request (form BILL-CUR) so finance switches it from the next cycle.",
+    "keywords": [
+      "bill-cur",
+      "currency"
+    ]
+  }
+}

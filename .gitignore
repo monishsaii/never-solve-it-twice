@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+results/runs/archive/
+results/runs/*smoke*
+results/runs/*.errors.log
+results/*.log
+*.egg-info/
+docs/
